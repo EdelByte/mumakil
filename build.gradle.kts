@@ -69,10 +69,18 @@ gradlePlugin {
             description = "OpenRewrite automated refactoring and migration setup."
             tags.set(listOf("openrewrite", "refactoring", "migration"))
         }
+        create("jibCore") {
+            id = "sh.edelbyte.gradle.jib-core"
+            implementationClass = "sh.edelbyte.gradle.JibCorePlugin"
+            displayName = "Jib Core Convention"
+            description = "Container packaging with a pinned Java runtime, JVM defaults, and CI-neutral configuration."
+            tags.set(listOf("jib", "containers", "docker", "conventions"))
+        }
     }
 }
 
 dependencies {
+    implementation("com.google.cloud.tools:jib-gradle-plugin:3.5.4")
     implementation("io.freefair.gradle:lombok-plugin:9.5.0")
     implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21")
     implementation("org.openrewrite:plugin:6.25.0")

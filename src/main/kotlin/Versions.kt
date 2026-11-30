@@ -12,4 +12,5 @@ const val SLF4J_VERSION = "2.0.16"
 const val JUNIT_VERSION = "5.12.2"
 const val ASSERTJ_VERSION = "3.27.7"
 const val KOTLINX_COROUTINES_VERSION = "1.10.1"
-const val DOCKER_JRE_BASE_IMAGE = "eclipse-temurin:17-jre-focal@sha256:602d6105a24722e3f43b288414d0f82c470369f9bd1cf80b43b29097633da42d"
+// Java 17 JRE on Ubuntu 24.04 LTS; pin the multi-platform index (verified 2026-11-25).
+const val DOCKER_JRE_BASE_IMAGE = "eclipse-temurin:17-jre-noble@sha256:ad806840ae514b83d3d8e3a00a5c1b7302fb0a6ae02bbbaf8a8bf1ffdf5367c6"

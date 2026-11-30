@@ -31,12 +31,14 @@ There are currently no automated test sources, so a successful build does not ve
 ```
 
 Configuration cache and build caching are enabled in [gradle.properties](../../gradle.properties). Repeating the same build command should reuse the configuration cache.
+Jib 3.5.4's image tasks retain unsupported Project/Gradle state (upstream [Jib #3132](https://github.com/GoogleContainerTools/jib/issues/3132)). Selecting them with `--configuration-cache` fails cache serialization, even when the tasks are disabled. The convention uses `notCompatibleWithConfigurationCache` so these invocations discard the cache entry instead of failing; it does not disable image execution or the configuration cache globally. Ordinary consumer builds that do not select image tasks remain cacheable. Remove the workaround once upstream supports the configuration cache.
 
 The [CI workflow](../../.github/workflows/ci.yml) builds on pushes to `main` and pull requests, and can be dispatched manually. It does not create releases or publish plugins.
+The Jib convention uses a digest-pinned `eclipse-temurin:17-jre-noble` base (Java 17 on Ubuntu 24.04 LTS), replacing the retired Focal variant. Noble receives standard security maintenance through May 2029. The multi-platform index and Linux amd64/arm64 runtime metadata were verified on 2026-11-25 without pulling image layers; this is not a vulnerability scan or application runtime test. Refresh the pin periodically to pick up updates, or override it with Jib's native `from.image` DSL or `-Djib.from.image`.
 
 ## Version and Release Configuration
 
-[gradle.properties](../../gradle.properties) is the single project version source. Development versions use `-SNAPSHOT`; all seven convention plugins share the project version.
+[gradle.properties](../../gradle.properties) is the single project version source. Development versions use `-SNAPSHOT`; all eight convention plugins share the project version.
 
 [build.gradle.kts](../../build.gradle.kts) applies ResearchGate's `net.researchgate.release` plugin to this repository's build only. It is not applied to projects consuming the convention plugins.
 
@@ -131,7 +133,7 @@ When ready, this separate command uploads the plugins:
 )
 ```
 
-Confirm all seven plugin IDs and the released version on the Plugin Portal, accounting for any approval requirements, then verify resolution in a consumer project. Once no longer needed, remove the publishing worktree without forcing removal of local changes:
+Confirm all eight plugin IDs and the released version on the Plugin Portal, accounting for any approval requirements, then verify resolution in a consumer project. Once no longer needed, remove the publishing worktree without forcing removal of local changes:
 
 ```bash
 git worktree remove ../gradle-conventions-release-v0.3.1

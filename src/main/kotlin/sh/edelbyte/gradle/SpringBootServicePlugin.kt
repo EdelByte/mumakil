@@ -8,10 +8,8 @@ class SpringBootServicePlugin : Plugin<Project> {
     override fun apply(project: Project) {
 
         project.pluginManager.apply("sh.edelbyte.gradle.spring-boot-base")
-        /*  NOTE: 
-            The Spring Boot Plugin is not applied here by design,
-            the service is meant to be built as a docker container via Jib
-        */
+        // Packaging is opt-in: apply jib-core for container images.
+        // The Spring Boot plugin (and therefore bootJar) is deliberately not applied here.
 
         project.dependencies {
             add("implementation", "org.springframework.boot:spring-boot-starter-actuator")
